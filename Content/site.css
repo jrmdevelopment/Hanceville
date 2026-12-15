@@ -1,0 +1,433 @@
+/* =========================================================
+   Hanceville Parks & Recreation — site styles
+   Palette pulled from cityofhanceville.net, plus a parks accent:
+     navy  #343F6D  (menu text, headings, buttons, footer)
+     cream #FFF8E9  (tinted sections)
+     green #2F7A4A  (accent: register button, active menu, highlights)
+     ink   #333333  (body text)
+   Layered on top of Bootstrap 5.3.
+   ========================================================= */
+
+:root {
+  --hpr-navy: #343F6D;
+  --hpr-navy-deep: #28304F;
+  --hpr-green: #2F7A4A;
+  --hpr-green-deep: #245F3A;
+  --hpr-green-soft: #E6F1EA;
+  --hpr-cream: #FFF8E9;
+  --hpr-cream-deep: #F3E9D2;
+  --hpr-line: #D6D9E3;
+  --hpr-ink: #333333;
+  --hpr-slate: #5F6470;
+
+  --hpr-font-display: 'Bitter', Georgia, 'Times New Roman', serif;
+  --hpr-font-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+
+  /* Point Bootstrap's own tokens at the brand so utilities pick it up. */
+  --bs-primary: var(--hpr-navy);
+  --bs-primary-rgb: 52, 63, 109;
+  --bs-link-color: var(--hpr-navy);
+  --bs-link-hover-color: var(--hpr-navy-deep);
+  --bs-body-color: var(--hpr-ink);
+  --bs-body-font-family: var(--hpr-font-body);
+  --bs-body-font-size: 1.0625rem;
+  --bs-body-line-height: 1.6;
+  --bs-border-color: var(--hpr-line);
+}
+
+body { font-family: var(--hpr-font-body); color: var(--hpr-ink); }
+
+h1, h2, h3, h4, .display-heading {
+  font-family: var(--hpr-font-display);
+  color: var(--hpr-ink);
+  line-height: 1.15;
+}
+h1 { font-weight: 700; font-size: clamp(2rem, 4.5vw, 3rem); }
+h2 { font-weight: 600; font-size: clamp(1.6rem, 3.2vw, 2.1rem); }
+h3 { font-weight: 600; font-size: 1.25rem; }
+
+.measure { max-width: 68ch; }
+
+a:focus-visible, button:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--hpr-green);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  background: var(--hpr-navy);
+  color: #fff;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  z-index: 200;
+}
+.skip-link:focus { left: 0.5rem; }
+
+/* ---------- Buttons ---------- */
+.btn-navy {
+  --bs-btn-bg: var(--hpr-navy);
+  --bs-btn-border-color: var(--hpr-navy);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--hpr-navy-deep);
+  --bs-btn-hover-border-color: var(--hpr-navy-deep);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--hpr-navy-deep);
+  --bs-btn-active-border-color: var(--hpr-navy-deep);
+  font-weight: 700;
+}
+.btn-cream {
+  --bs-btn-bg: var(--hpr-cream);
+  --bs-btn-border-color: var(--hpr-cream);
+  --bs-btn-color: var(--hpr-navy);
+  --bs-btn-hover-bg: var(--hpr-cream-deep);
+  --bs-btn-hover-border-color: var(--hpr-cream-deep);
+  --bs-btn-hover-color: var(--hpr-navy);
+  --bs-btn-active-bg: var(--hpr-cream-deep);
+  --bs-btn-active-border-color: var(--hpr-cream-deep);
+  font-weight: 700;
+}
+.btn-outline-cream {
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: rgba(255,255,255,0.65);
+  --bs-btn-hover-bg: rgba(255,255,255,0.12);
+  --bs-btn-hover-border-color: #fff;
+  --bs-btn-hover-color: #fff;
+  font-weight: 700;
+}
+.btn-green {
+  --bs-btn-bg: var(--hpr-green);
+  --bs-btn-border-color: var(--hpr-green);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--hpr-green-deep);
+  --bs-btn-hover-border-color: var(--hpr-green-deep);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--hpr-green-deep);
+  --bs-btn-active-border-color: var(--hpr-green-deep);
+  font-weight: 700;
+}
+.btn { border-radius: 6px; padding: 0.65rem 1.25rem; }
+
+/* ---------- Header: white bar with logo + menu, green rule on top ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  border-top: 4px solid var(--hpr-green);
+  box-shadow: 0 1px 0 var(--hpr-line), 0 4px 14px rgba(40, 48, 79, 0.06);
+}
+/* City logo, then "Parks & Recreation" set off by a thin vertical rule. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-right: 1rem;
+  padding: 0.65rem 0;
+  color: var(--hpr-navy);
+  text-decoration: none;
+  line-height: 1.15;
+}
+.brand:hover { color: var(--hpr-navy); }
+.brand-logo {
+  display: block;
+  height: 34px;
+  width: auto;
+}
+.brand-sub {
+  display: block;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--hpr-green);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+@media (max-width: 575.98px) {
+  .brand-logo { height: 28px; }
+  .brand-sub { font-size: 0.68rem; letter-spacing: 0.14em; }
+}
+/* ---------- Main menu (inside the header) ---------- */
+.site-menubar { padding: 0; }
+.site-menubar .navbar-nav .nav-link {
+  position: relative;
+  color: var(--hpr-navy);
+  font-weight: 600;
+  font-size: 0.98rem;
+  padding: 1.35rem 0.8rem;
+  /* Green underline drawn as a background so Bootstrap keeps ::after for the dropdown caret.
+     It grows in on hover and stays on the current section. */
+  background: linear-gradient(var(--hpr-green), var(--hpr-green)) no-repeat center bottom 0.9rem / 0 3px;
+  transition: color 0.15s ease, background-size 0.2s ease;
+}
+.site-menubar .navbar-nav .nav-link:hover,
+.site-menubar .navbar-nav .nav-link:focus-visible,
+.site-menubar .navbar-nav .nav-link.show {
+  color: var(--hpr-green-deep);
+}
+.site-menubar .navbar-nav .nav-link:hover,
+.site-menubar .navbar-nav .nav-link.active {
+  background-size: calc(100% - 1.6rem) 3px;
+}
+.site-menubar .navbar-nav .nav-link.active { color: var(--hpr-navy); }
+.site-menubar .dropdown-menu {
+  border: 1px solid var(--hpr-line);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(40, 48, 79, 0.14);
+  padding: 0.4rem;
+  margin-top: 0;
+  min-width: 14rem;
+}
+.site-menubar .dropdown-item {
+  color: var(--hpr-navy);
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 0.55rem 0.85rem;
+}
+.site-menubar .dropdown-item:hover,
+.site-menubar .dropdown-item:focus {
+  background: var(--hpr-green-soft);
+  color: var(--hpr-green-deep);
+}
+.btn-register {
+  --bs-btn-bg: var(--hpr-green);
+  --bs-btn-border-color: var(--hpr-green);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--hpr-green-deep);
+  --bs-btn-hover-border-color: var(--hpr-green-deep);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--hpr-green-deep);
+  --bs-btn-active-border-color: var(--hpr-green-deep);
+  --bs-btn-active-color: #fff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border-radius: 999px;
+  padding: 0.55rem 1.2rem;
+  white-space: nowrap;
+}
+.navbar-toggler { border: 1px solid var(--hpr-line); border-radius: 8px; padding: 0.4rem 0.7rem; }
+.navbar-toggler:focus { box-shadow: none; outline: 3px solid var(--hpr-green); }
+.toggler-label { color: var(--hpr-navy); font-weight: 600; font-size: 0.9rem; margin-left: 0.4rem; vertical-align: middle; }
+
+@media (max-width: 991.98px) {
+  .site-menubar .navbar-collapse { border-top: 1px solid var(--hpr-line); padding: 0.5rem 0 1rem; }
+  .site-menubar .navbar-nav .nav-link { padding: 0.75rem 0.75rem; border-left: 3px solid transparent; }
+  .site-menubar .navbar-nav .nav-link,
+  .site-menubar .navbar-nav .nav-link:hover { background: none; }
+  .site-menubar .navbar-nav .nav-link.active { border-left-color: var(--hpr-green); background: var(--hpr-green-soft); }
+  .site-menubar .dropdown-menu { box-shadow: none; border: none; background: var(--hpr-cream); margin: 0.25rem 0 0.5rem 0.75rem; }
+  .btn-register { display: block; text-align: center; margin-top: 0.75rem; }
+}
+
+/* ---------- Page hero (navy band) ---------- */
+.page-hero {
+  background: var(--hpr-navy);
+  color: #fff;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  position: relative;
+}
+.page-hero h1 { color: #fff; margin-bottom: 0.75rem; }
+.page-hero .lead { font-size: 1.15rem; max-width: 62ch; opacity: 0.95; margin-bottom: 0; }
+.page-hero .lead > :last-child { margin-bottom: 0; }
+.page-hero .lead a { color: #fff; text-decoration: underline; }
+.page-hero .hero-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.page-hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 5px;
+  background: var(--hpr-green);
+}
+
+/* ---------- Sections ---------- */
+.section { padding: clamp(2.5rem, 5vw, 4rem) 0; }
+.section-tint { background: var(--hpr-cream); }
+.section-intro { margin-bottom: 1.75rem; }
+
+/* ---------- Cards ---------- */
+.hpr-card {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  color: var(--hpr-ink);
+  background: #fff;
+  border: 1px solid var(--hpr-line);
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.hpr-card:hover {
+  border-color: var(--hpr-green);
+  color: var(--hpr-ink);
+  box-shadow: 0 8px 20px rgba(40, 48, 79, 0.08);
+  transform: translateY(-2px);
+}
+.hpr-card h3 { color: var(--hpr-navy); margin-bottom: 0.4rem; }
+.hpr-card p { margin: 0; color: var(--hpr-slate); font-size: 0.98rem; }
+.hpr-card.is-live { border-left: 5px solid var(--hpr-green); }
+.hpr-card .live-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--hpr-green-deep);
+  background: var(--hpr-green-soft);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Definition-style lists (facilities, park addresses) ---------- */
+.detail-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hpr-line); }
+.detail-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--hpr-line);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+}
+.detail-list strong { font-family: var(--hpr-font-display); font-weight: 600; }
+.detail-list span { color: var(--hpr-slate); font-size: 0.95rem; }
+.detail-list .detail-note { grid-column: 1 / -1; font-size: 0.92rem; color: var(--hpr-slate); }
+@media (max-width: 575.98px) { .detail-list li { grid-template-columns: 1fr; } }
+
+/* ---------- Park entries ---------- */
+.park h3 { margin-bottom: 0.15rem; }
+.park address { font-style: normal; color: var(--hpr-slate); margin-bottom: 0.5rem; font-size: 0.95rem; }
+.park .features { font-size: 0.9rem; color: var(--hpr-green-deep); font-weight: 600; margin-bottom: 0.75rem; }
+
+/* ---------- Callout ---------- */
+.callout {
+  background: var(--hpr-navy);
+  color: #fff;
+  border-radius: 10px;
+  border-left: 6px solid var(--hpr-green);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+}
+.callout h2 { color: #fff; margin-bottom: 0.5rem; }
+.callout p { margin: 0; max-width: 60ch; opacity: 0.95; }
+
+/* ---------- Facebook embed ---------- */
+.fb-wrap { border: 1px solid var(--hpr-line); border-radius: 8px; overflow: hidden; background: #fff; }
+.fb-wrap iframe { display: block; width: 100%; border: 0; }
+.fb-fallback { padding: 1rem 1.25rem; color: var(--hpr-slate); font-size: 0.95rem; margin: 0; }
+
+/* ---------- Simple table styling for rate tables ---------- */
+.rate-table { --bs-table-border-color: var(--hpr-line); }
+.rate-table th { font-family: var(--hpr-font-display); font-weight: 600; color: var(--hpr-navy); background: var(--hpr-cream); }
+
+/* ---------- Forms ---------- */
+.form-control:focus, .form-select:focus {
+  border-color: var(--hpr-green);
+  box-shadow: 0 0 0 0.2rem rgba(47,122,74,0.2);
+}
+.form-label { font-weight: 600; }
+.text-danger { color: #9f2f3f !important; }
+
+/* ---------- Footer (navy) ---------- */
+.site-footer {
+  background: var(--hpr-navy);
+  color: rgba(255,255,255,0.88);
+  padding: 2.5rem 0 1.75rem;
+  margin-top: 0;
+  border-top: 4px solid var(--hpr-green);
+}
+.footer-heading {
+  font-family: var(--hpr-font-display);
+  color: #fff;
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+.site-footer address { line-height: 1.75; font-style: normal; }
+.site-footer a { color: #fff; text-decoration: none; font-weight: 600; }
+.site-footer a:hover { text-decoration: underline; text-decoration-color: #8FD3A6; text-underline-offset: 3px; }
+.footer-links li { margin-bottom: 0.35rem; }
+.footer-copy { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.2); font-size: 0.9rem; opacity: 0.8; }
+
+/* ---------- Calendar (Calendar.aspx, drawn by Scripts/site.js) ----------
+   Same layout as EllisRec2026: month grid + day/month agenda in a side panel.
+   Type colors: games navy, practices green, classes navy ring,
+   reservations grey, registration deadlines gold. */
+:root { --hpr-gold: #D4901C; --hpr-grey: #9AA0AD; }
+
+.cal { display: grid; gap: 2rem; padding: 2.5rem 0 4.5rem; }
+@media (min-width: 1000px) { .cal { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; } }
+.cal-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+.cal-title { flex: 1; min-width: 0; margin: 0; color: var(--hpr-navy); font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
+.cal-icon-btn {
+  width: 44px; height: 44px; flex-shrink: 0;
+  border-radius: 50%; border: 1px solid var(--hpr-line); background: #fff;
+  color: var(--hpr-navy); font-size: 1.15rem; line-height: 1; cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.cal-icon-btn:hover { background: var(--hpr-navy); border-color: var(--hpr-navy); color: #fff; }
+.cal-today { --bs-btn-color: var(--hpr-navy); --bs-btn-border-color: var(--hpr-navy); --bs-btn-hover-bg: var(--hpr-navy); --bs-btn-hover-border-color: var(--hpr-navy); --bs-btn-active-bg: var(--hpr-navy-deep); font-weight: 700; padding: 0.45rem 1rem; }
+
+.cal-legend { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.cal-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem; height: 38px; padding: 0 0.9rem;
+  font: inherit; font-size: 0.95rem; font-weight: 600; color: var(--hpr-navy);
+  background: #fff; border: 1px solid var(--hpr-line); border-radius: 999px; cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.cal-chip:hover { border-color: var(--hpr-navy); }
+.cal-chip.is-active { background: var(--hpr-navy); border-color: var(--hpr-navy); color: #fff; }
+.cal-chip:not(.is-active) { color: var(--hpr-slate); text-decoration: line-through; }
+.cal-chip .cal-dot { width: 10px; height: 10px; }
+.cal-chip.is-active .cal-dot { box-shadow: 0 0 0 2px #fff; }
+
+.cal-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--hpr-navy); }
+.cal-dot--game, .cal-chip--game .cal-dot { background: var(--hpr-navy); }
+.cal-dot--practice, .cal-chip--practice .cal-dot { background: var(--hpr-green); }
+.cal-dot--class, .cal-chip--class .cal-dot { background: #fff; box-shadow: inset 0 0 0 2px var(--hpr-navy); }
+.cal-chip--class.is-active .cal-dot { box-shadow: inset 0 0 0 2px var(--hpr-navy), 0 0 0 2px #fff; }
+.cal-dot--reserved, .cal-chip--reserved .cal-dot { background: var(--hpr-grey); }
+.cal-dot--deadline, .cal-chip--deadline .cal-dot { background: var(--hpr-gold); }
+
+.cal-grid { border-collapse: separate; border-spacing: 6px; table-layout: fixed; margin: -6px; width: calc(100% + 12px); }
+.cal-grid th { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hpr-slate); padding-bottom: 0.25rem; }
+.cal-grid td { padding: 0; vertical-align: top; }
+.cal-day {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; min-height: 96px; padding: 10px;
+  font: inherit; text-align: left; color: var(--hpr-ink); background: var(--hpr-cream);
+  border: 2px solid transparent; border-radius: 10px; cursor: pointer;
+}
+.cal-day:hover { border-color: var(--hpr-line); background: #fff; }
+.cal-day.has-events { background: #fff; border-color: var(--hpr-line); }
+.cal-day.is-selected { border-color: var(--hpr-navy); background: #fff; }
+.cal-num { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 999px; font-weight: 700; }
+.cal-day.is-today .cal-num { background: var(--hpr-green); color: #fff; }
+.cal-dots { display: flex; gap: 4px; }
+.cal-peek { font-size: 0.75rem; line-height: 1.25; color: var(--hpr-slate); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 640px) {
+  .cal-day { min-height: 56px; padding: 6px; align-items: center; }
+  .cal-peek { display: none; }
+  .cal-grid { border-spacing: 3px; margin: -3px; width: calc(100% + 6px); }
+}
+
+.cal-side { position: sticky; top: 6.5rem; padding: 1.5rem; border-radius: 10px; background: var(--hpr-cream); border-top: 4px solid var(--hpr-green); }
+.cal-day-title { font-size: 1.6rem; color: var(--hpr-navy); margin-bottom: 0.4rem; }
+.cal-sub { margin-top: 1.75rem; font-size: 1.1rem; color: var(--hpr-slate); }
+.cal-side .agenda--compact { max-height: 520px; overflow-y: auto; }
+
+.agenda { margin: 0; padding: 0; list-style: none; }
+.agenda-item { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--hpr-line); }
+.agenda-date { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 56px; border-radius: 10px; background: var(--hpr-navy); color: #fff; line-height: 1; }
+.agenda-date span { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.agenda-date strong { font-family: var(--hpr-font-display); font-size: 1.5rem; font-weight: 700; }
+.agenda-item--practice .agenda-date { background: var(--hpr-green); }
+.agenda-item--deadline .agenda-date { background: var(--hpr-gold); color: var(--hpr-navy-deep); }
+.agenda-text strong { color: var(--hpr-navy); }
+.agenda-text p { margin: 0; font-size: 0.88rem; color: var(--hpr-slate); }
+.agenda-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--hpr-slate); }
+.agenda--compact .agenda-item { grid-template-columns: 46px 1fr; padding: 10px 0; }
+.agenda--compact .agenda-date { height: 46px; border-radius: 8px; }
+.agenda--compact .agenda-date strong { font-size: 1.2rem; }
+.agenda--compact .agenda-tag { display: none; }
+.agenda-none { padding: 14px 0; color: var(--hpr-slate); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
