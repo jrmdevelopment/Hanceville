@@ -32,7 +32,7 @@
                     <div class="hpr-card">
                         <h3>How to register</h3>
                         <p class="mb-3">Team registration opens in late spring. The team manager registers the team, uploads the roster, and pays the team fee online. Individual players do not register separately.</p>
-                        <p class="mb-3">You'll need a Jarvis account with your child added as a participant. Have a birth certificate and current medical information ready — both are required to complete registration.</p>
+                        <p class="mb-3">You'll need a Jarvis account with your child added as a participant. Have a birth certificate and current medical information ready &mdash; both are required to complete registration.</p>
                         <asp:HyperLink ID="lnkRegisterBottom" runat="server" CssClass="btn btn-navy" Target="_blank" rel="noopener">Go to registration</asp:HyperLink>
                     </div>
 

@@ -1,7 +1,7 @@
 <%@ Page Title="Community Pool" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Pool.aspx.cs" Inherits="HancevilleParksRec.Pool" %>
 
 <asp:Content ID="Head" ContentPlaceHolderID="HeadContent" runat="server">
-    <meta name="description" content="Hanceville Community Pool at C.W. Day Park — daily admission, season passes, and pool party rentals." />
+    <meta name="description" content="Hanceville Community Pool at C.W. Day Park &mdash; daily admission, season passes, and pool party rentals." />
 </asp:Content>
 
 <asp:Content ID="Main" ContentPlaceHolderID="MainContent" runat="server">
@@ -29,7 +29,7 @@
                     <p class="measure">Pay at the front desk when you arrive. Card and cash are accepted. Current rates are posted at the pool and available by calling the Parks Director.</p>
 
                     <h2 class="mt-5">Pool parties</h2>
-                    <p class="measure">The pool can be reserved for private parties during the season. Book online through Facility Rentals — pick your date, pay the rental fee, and you're set. Concessions can be arranged for your party.</p>
+                    <p class="measure">The pool can be reserved for private parties during the season. Book online through Facility Rentals &mdash; pick your date, pay the rental fee, and you're set. Concessions can be arranged for your party.</p>
                 </div>
                 <aside class="col-lg-5">
                     <div class="hpr-card">

@@ -1,7 +1,7 @@
 <%@ Page Title="Home" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="HancevilleParksRec.Default" %>
 
 <asp:Content ID="Head" ContentPlaceHolderID="HeadContent" runat="server">
-    <meta name="description" content="Hanceville Parks &amp; Recreation — youth baseball, softball, and t-ball, four city parks, a community pool, and facility rentals in Hanceville, Alabama." />
+    <meta name="description" content="Hanceville Parks &amp; Recreation &mdash; youth baseball, softball, and t-ball, four city parks, a community pool, and facility rentals in Hanceville, Alabama." />
 </asp:Content>
 
 <asp:Content ID="Main" ContentPlaceHolderID="MainContent" runat="server">
@@ -11,7 +11,7 @@
             <h1>Welcome to Hanceville Parks &amp; Recreation</h1>
             <%-- Filled from the Jarvis "Home Page" content area; the text below shows if none is set. --%>
             <div id="homeContent" runat="server" class="lead">
-                <%--<p>Discover everything Hanceville Parks and Recreation has to offer! With four beautiful parks to enjoy—including C.W. Day Park featuring ball fields, playgrounds, and a refreshing community pool—there's something for everyone. Visit Veterans Memorial Park to take advantage of the scenic walking trail and enjoy a relaxing day of fishing. Whether you're looking to stay active, unwind in nature, or spend quality time with family and friends, Hanceville's parks provide the perfect place to play, explore, and make lasting memories.</p>--%>
+                <%--<p>Discover everything Hanceville Parks and Recreation has to offer! With four beautiful parks to enjoy&mdash;including C.W. Day Park featuring ball fields, playgrounds, and a refreshing community pool&mdash;there's something for everyone. Visit Veterans Memorial Park to take advantage of the scenic walking trail and enjoy a relaxing day of fishing. Whether you're looking to stay active, unwind in nature, or spend quality time with family and friends, Hanceville's parks provide the perfect place to play, explore, and make lasting memories.</p>--%>
             </div>
             <div class="hero-actions">
                 <asp:HyperLink ID="lnkHeroRegister" runat="server" CssClass="btn btn-cream" Target="_blank" rel="noopener">Register for a program</asp:HyperLink>

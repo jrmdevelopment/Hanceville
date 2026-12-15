@@ -19,7 +19,7 @@
                 <div class="col-lg-7">
 
                     <asp:Panel ID="pnlSuccess" runat="server" Visible="false" CssClass="alert alert-success" role="status">
-                        <strong>Thanks — your message is on its way.</strong> We'll follow up at the email you provided.
+                        <strong>Thanks &mdash; your message is on its way.</strong> We'll follow up at the email you provided.
                     </asp:Panel>
 
                     <asp:Panel ID="pnlError" runat="server" Visible="false" CssClass="alert alert-danger" role="alert">

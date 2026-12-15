@@ -65,7 +65,7 @@ namespace HancevilleParksRec.Models
             {
                 new Facility
                 {
-                    Name = "Civic Center — Main Auditorium",
+                    Name = "Civic Center \u2014 Main Auditorium",
                     Location = "905 Commercial St SE",
                     RentalTerms = "Full building, daily rental (6 a.m. to midnight, cleanup by 5 a.m.)",
                     HasDeposit = true,
@@ -73,7 +73,7 @@ namespace HancevilleParksRec.Models
                 },
                 new Facility
                 {
-                    Name = "Civic Center — Room 1 & Kitchen",
+                    Name = "Civic Center \u2014 Room 1 & Kitchen",
                     Location = "905 Commercial St SE",
                     RentalTerms = "Daily rental",
                     HasDeposit = false,
@@ -81,7 +81,7 @@ namespace HancevilleParksRec.Models
                 },
                 new Facility
                 {
-                    Name = "Civic Center — Room 1, 2 & Kitchen",
+                    Name = "Civic Center \u2014 Room 1, 2 & Kitchen",
                     Location = "905 Commercial St SE",
                     RentalTerms = "Daily rental",
                     HasDeposit = false,

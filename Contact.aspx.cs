@@ -81,7 +81,7 @@ namespace HancevilleParksRec
 
             using (var mail = new MailMessage(from, to))
             {
-                mail.Subject = "[Parks & Rec Website] " + topic + " — " + name;
+                mail.Subject = "[Parks & Rec Website] " + topic + " \u2014 " + name;
                 mail.Body = body.ToString();
                 mail.IsBodyHtml = false;
 

@@ -18,7 +18,7 @@
             <div class="callout row align-items-center g-4">
                 <div class="col-lg-8">
                     <h2>Hanceville Christmas Market</h2>
-                    <p>Three weekends in December in downtown Hanceville. Free to attend. Vendor booths are limited and reviewed by Parks &amp; Recreation to keep a good mix of goods and food. Apply online and we'll be in touch once your booth is approved — payment is only requested after approval.</p>
+                    <p>Three weekends in December in downtown Hanceville. Free to attend. Vendor booths are limited and reviewed by Parks &amp; Recreation to keep a good mix of goods and food. Apply online and we'll be in touch once your booth is approved &mdash; payment is only requested after approval.</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
                     <asp:HyperLink ID="lnkVendorApply" runat="server" CssClass="btn btn-cream" Target="_blank" rel="noopener">Apply as a vendor</asp:HyperLink>

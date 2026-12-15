@@ -24,8 +24,8 @@
                     <p class="measure">Teams are small and coaches focus on encouragement and fundamentals. Every player receives a jersey and cap.</p>
                     <h2 class="mt-4">Divisions</h2>
                     <ul class="detail-list">
-                        <li><strong>4U T-Ball</strong><span>Ages 3–4</span><span class="detail-note">Hitting off a tee, learning to run the bases.</span></li>
-                        <li><strong>6U T-Ball</strong><span>Ages 5–6</span><span class="detail-note">Introduces basic fielding and team play.</span></li>
+                        <li><strong>4U T-Ball</strong><span>Ages 3&ndash;4</span><span class="detail-note">Hitting off a tee, learning to run the bases.</span></li>
+                        <li><strong>6U T-Ball</strong><span>Ages 5&ndash;6</span><span class="detail-note">Introduces basic fielding and team play.</span></li>
                     </ul>
                     <p class="mt-3 mb-0 text-secondary" style="font-size:0.95rem">Age groups are confirmed each season. Contact the Parks Director with eligibility questions.</p>
                 </div>
@@ -33,14 +33,14 @@
                     <div class="hpr-card">
                         <h3>How to register</h3>
                         <p class="mb-3">T-ball registration opens January 1 alongside baseball and softball, and closes in late February.</p>
-                        <p class="mb-3">You'll need a Jarvis account with your child added as a participant. Have a birth certificate and current medical information ready — both are required to complete registration.</p>
+                        <p class="mb-3">You'll need a Jarvis account with your child added as a participant. Have a birth certificate and current medical information ready &mdash; both are required to complete registration.</p>
                         <asp:HyperLink ID="lnkRegisterBottom" runat="server" CssClass="btn btn-navy" Target="_blank" rel="noopener">Go to registration</asp:HyperLink>
                     </div>
 
                     <div class="hpr-card mt-4">
                         <h3>Good to know</h3>
                         <ul class="mb-0 ps-3">
-                            <li>All games are at C.W. Day Park — no travel.</li>
+                            <li>All games are at C.W. Day Park &mdash; no travel.</li>
                             <li>Jersey and cap are included in the registration fee.</li>
                             <li>Parents are welcome and encouraged to help on the field.</li>
                             <li>Scholarships are available thanks to community donations. Ask the Parks Director.</li>

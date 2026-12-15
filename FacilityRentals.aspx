@@ -30,7 +30,7 @@
                             <li>
                                 <strong><%# Eval("Name") %></strong>
                                 <span><%# Eval("Location") %></span>
-                                <span class="detail-note"><%# Eval("RentalTerms") %><%# (bool)Eval("HasDeposit") || !string.IsNullOrEmpty(Eval("DepositNote").ToString()) ? " — " + Eval("DepositNote") : "" %></span>
+                                <span class="detail-note"><%# Eval("RentalTerms") %><%# (bool)Eval("HasDeposit") || !string.IsNullOrEmpty(Eval("DepositNote").ToString()) ? " &mdash; " + Eval("DepositNote") : "" %></span>
                             </li>
                         </ItemTemplate>
                         <FooterTemplate></ul></FooterTemplate>
@@ -48,7 +48,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr><th scope="row">Rent (6 a.m. – 5 a.m.)</th><td>$450</td><td>$600</td></tr>
+                                <tr><th scope="row">Rent (6 a.m. &ndash; 5 a.m.)</th><td>$450</td><td>$600</td></tr>
                                 <tr><th scope="row">Refundable deposit</th><td>$500</td><td>$1,200</td></tr>
                                 <tr><th scope="row">Table &amp; chair setup / takedown</th><td colspan="2">$100</td></tr>
                                 <tr><th scope="row">Half-day add-on (Friday before a Saturday rental)</th><td colspan="2">$200</td></tr>
@@ -106,7 +106,7 @@
                 </div>
                 <div class="col-md-6">
                     <h3>Alcohol Policy</h3>
-                    <p>No alcohol may be sold — personal consumption only. You must be 21 or older to consume alcohol. No exceptions. <strong>Absolutely no liquor. Only beer and wine allowed.</strong></p>
+                    <p>No alcohol may be sold &mdash; personal consumption only. You must be 21 or older to consume alcohol. No exceptions. <strong>Absolutely no liquor. Only beer and wine allowed.</strong></p>
                     <p>If alcohol is present, you are required to have City approved security present at the rate of $45 per hour, paid to the security officer on the night of the event. Events up to 400 attendees require one officer; events over 400 require an additional officer. Contact the Cullman County Sheriff's Office at <a href="tel:+12567340342">(256) 734-0342</a> to hire a deputy at least two weeks before the event.</p>
 
                     <h3>Noise</h3>
