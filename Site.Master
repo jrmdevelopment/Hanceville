@@ -100,6 +100,7 @@
                     <h2 class="footer-heading">Quick Links</h2>
                     <ul class="footer-links list-unstyled mb-0">
                         <li><a href="<%= ResolveUrl("~/FacilityRentals.aspx") %>">Facility Rentals</a></li>
+                        <li><a href="<%= ResolveUrl("~/Calendar.aspx") %>">Calendar</a></li>
                         <li><a href="<%= ResolveUrl("~/SchedulesStandings.aspx") %>">Schedules &amp; Standings</a></li>
                         <li><a href="<%= ResolveUrl("~/OurParks.aspx") %>">Our Parks</a></li>
                         <li><a href="<%= ResolveUrl("~/Contact.aspx") %>">Contact Us</a></li>
